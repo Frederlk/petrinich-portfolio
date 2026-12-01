@@ -53,7 +53,7 @@ jobs:
       # Every check below runs even after an earlier one fails — one run should report every failure, the way `bun gates` does — but none runs after a failed install, where each would only fail again for the same reason.
       #
       # Static analysis of the workflows (zizmor, pinned in `check:workflows`): unpinned actions, template injection into `run:`, broad permissions, risky triggers. `GH_TOKEN` turns on the audits that ask GitHub (impostor commits, known-vulnerable actions); locally, with no token, the same script runs them offline.
-      - uses: astral-sh/setup-uv@07a047e608db84b3d8c06cd9a7c7dcc9c355c18e # v10.3.2
+      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
         if: ${{ !cancelled() && steps.install.outcome == 'success' }}
         with:
           # Pinned, and at least as old as Dependabot's cooldown: an unaged release is the supply-chain path this repo guards against.
